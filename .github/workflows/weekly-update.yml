@@ -121,3 +121,33 @@ jobs:
         id: retry
         if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
+
+  # Also publish the same files to Vercel (https://tech3000.vercel.app) once a VERCEL_TOKEN secret is
+  # added in the repo's Settings -> Secrets and variables -> Actions. Without it, this step is skipped.
+  vercel:
+    needs: update
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        if: env.VERCEL_TOKEN != ''
+
+      - name: Get the site files built above
+        if: env.VERCEL_TOKEN != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: built
+
+      - name: Publish to Vercel
+        if: env.VERCEL_TOKEN != ''
+        run: |
+          mkdir -p built/site && tar -xf built/artifact.tar -C built/site
+          python3 -u scripts/deploy_vercel.py built/site --project tech3000
+
+      - name: No Vercel token yet
+        if: env.VERCEL_TOKEN == ''
+        run: echo "Add a VERCEL_TOKEN secret to also publish to Vercel."

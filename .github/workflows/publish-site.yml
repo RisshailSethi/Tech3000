@@ -5,7 +5,7 @@ name: Publish site changes
 on:
   push:
     branches: [main]
-    paths: ["site/**"]
+    paths: ["site/**", "scripts/deploy_vercel.py"]
   workflow_dispatch:
 
 permissions:
@@ -23,6 +23,9 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
     steps:
       - uses: actions/checkout@v4
 
@@ -52,3 +55,7 @@ jobs:
       - name: Publish the site
         id: deploy
         uses: actions/deploy-pages@v4
+
+      - name: Publish to Vercel
+        if: env.VERCEL_TOKEN != ''
+        run: python3 -u scripts/deploy_vercel.py site --project tech3000

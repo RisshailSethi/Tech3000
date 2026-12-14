@@ -422,7 +422,7 @@ function setIssuesLink() {
     const repo = location.pathname.split("/").filter(Boolean)[0] || host;
     $("issues").href = `https://github.com/${user}/${repo}/issues`;
   } else {
-    $("issues").removeAttribute("href");
+    $("issues").href = "https://github.com/RisshailSethi/Tech3000/issues";
   }
 }
 
