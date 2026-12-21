@@ -15,7 +15,7 @@
    "tribalhealthconnections",
    "verne robotics"
   ],
-  "hn_from": "2026-12-15T10:11:07.999547+00:00",
+  "hn_from": "2026-12-21T21:11:41.390560+00:00",
   "rejected": [
    "0",
    "01c",
@@ -26,6 +26,7 @@
    "11x",
    "18c78c4427514cebaa7039bbf8a8c249",
    "1sphere",
+   "282fac21-5bf2-4821-b2e2-c3b80daa375d",
    "500ms",
    "51f67855-3ba7-445a-99bb-97e9f5093e4b",
    "6eec82ac-9713-512d-ac2e-405618935375",
@@ -116,6 +117,7 @@
    "ardent-ai",
    "argolabs",
    "argus",
+   "arguslabs",
    "ario",
    "arqu",
    "arrakis",
@@ -3798,7 +3800,7 @@
  },
  "greenhouse": {
   "aliases": [],
-  "hn_from": "2026-12-15T10:11:07.999547+00:00",
+  "hn_from": "2026-12-21T21:11:41.390560+00:00",
   "rejected": [
    "001",
    "005",
@@ -14196,11 +14198,11 @@
   ],
   "retry": []
  },
- "last_added": 9,
- "last_run": "2026-12-15T10:11:07.999547+00:00",
+ "last_added": 23,
+ "last_run": "2026-12-21T21:11:41.390560+00:00",
  "lever": {
   "aliases": [],
-  "hn_from": "2026-12-15T10:11:07.999547+00:00",
+  "hn_from": "2026-12-21T21:11:41.390560+00:00",
   "rejected": [
    "043a89e8f0d2453a8f36f66042f722f3",
    "10thmagnitude",
